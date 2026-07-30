@@ -42,6 +42,45 @@ For container mode:
 docker logs smart-drink-fridge-tailscale
 ```
 
+## Tailscale is connected but HTTPS does not work
+
+Check whether Tailscale Serve is configured:
+
+```bash
+docker exec smart-drink-fridge-tailscale tailscale status
+docker exec smart-drink-fridge-tailscale tailscale serve status
+```
+
+If the second command reports `No serve config`, enable the proxy:
+
+```bash
+docker exec smart-drink-fridge-tailscale \
+  tailscale serve --bg --yes --https=443 \
+  http://127.0.0.1:5000
+```
+
+Confirm that the application itself is reachable from the Tailscale container:
+
+```bash
+docker exec smart-drink-fridge-tailscale \
+  wget -qO- http://127.0.0.1:5000/ >/dev/null \
+  && echo "Web service reachable"
+```
+
+Use the exact `.ts.net` address printed by `tailscale serve status`. A URL
+belonging to another machine in the same tailnet will open that other machine,
+not the fridge.
+
+On first activation, certificate issuance can cause a short delay or one
+initial timeout. Wait a few seconds and retry. If it still fails, inspect:
+
+```bash
+docker logs --tail=100 smart-drink-fridge-tailscale
+```
+
+Look for `got cert` and `listening on ...:443`. See [[Tailscale and HTTPS]] for
+the full setup.
+
 ## Update installation button is absent
 
 The button is intentionally hidden unless every prerequisite in [[Updates]] is satisfied. A manual or locally tagged image does not qualify.

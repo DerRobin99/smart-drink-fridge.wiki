@@ -48,3 +48,34 @@ tailscale serve status
 ```
 
 Once HTTPS works, follow [[PWA and mobile installation]].
+
+## Existing Docker installation without `start.sh`
+
+Some installations contain only `docker-compose.yml` and `.env`. Tailscale may
+be connected while HTTPS is still inactive. Check the Serve configuration:
+
+```bash
+docker exec smart-drink-fridge-tailscale tailscale serve status
+```
+
+If the result is `No serve config`, create the missing persistent proxy:
+
+```bash
+docker exec smart-drink-fridge-tailscale \
+  tailscale serve --bg --yes --https=443 \
+  http://127.0.0.1:5000
+```
+
+The command prints the correct private URL, for example:
+
+```text
+https://smart-drink-fridge.example-tailnet.ts.net/
+```
+
+The Serve configuration is stored in the `tailscale-state` Docker volume and
+survives normal container recreation. It must be configured again if that
+volume is deleted.
+
+The first HTTPS request may take several seconds while Tailscale obtains the
+certificate. Wait briefly and retry before treating the initial timeout as a
+failure.
