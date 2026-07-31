@@ -38,6 +38,10 @@ The install button appears only when:
 
 The updater starts Watchtower for a single run, replaces only the web container, preserves its configuration and volumes, then removes the helper.
 
+The application identifies the managed web container by its stable Compose
+container name. This remains valid after Watchtower replaces the container;
+Docker's changing internal hostname is not used as the primary identifier.
+
 > Docker socket access is effectively root access to the Docker host. Use it only on a trusted private network. Never expose this application directly to the public internet.
 
 To disable one-click updates, recreate the service using only:

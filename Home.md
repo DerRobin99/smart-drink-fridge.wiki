@@ -20,7 +20,7 @@ The application runs locally and stores its data in SQLite. Docker Compose is th
 
 ## Current release
 
-The current documented release is **v1.3.3**. See the [GitHub releases](https://github.com/DerRobin99/smart-drink-fridge/releases) for release notes and images.
+The current documented release is **v1.3.4**. See the [GitHub releases](https://github.com/DerRobin99/smart-drink-fridge/releases) for release notes and images.
 
 ## Main capabilities
 
