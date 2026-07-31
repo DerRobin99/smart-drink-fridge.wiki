@@ -28,6 +28,17 @@ Use standard manual updates if that risk is not acceptable. See [[Updates]].
 
 HTTPS protects credentials and application traffic in transit. Tailscale HTTPS is the recommended approach because it avoids public exposure and provides a browser-trusted certificate.
 
+## User accounts and NFC
+
+User accounts are optional and disabled by default. PINs and passwords are
+stored as one-way password hashes. NFC identifiers are stored as keyed hashes,
+not as the original card UID.
+
+Treat inexpensive NFC cards as convenient identification rather than strong
+authentication because cards can sometimes be copied. Use a password for
+administrative access and protect `SECRET_KEY`: changing it prevents existing
+stored NFC hashes from matching.
+
 ## Reporting a vulnerability
 
 Avoid publishing secrets or exploitable details in a public issue. Contact the repository owner privately when sensitive disclosure is required.

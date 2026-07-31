@@ -4,6 +4,7 @@
 - [[Installation]]
 - [[Configuration]]
 - [[Using the application]]
+- [[User accounts and NFC]]
 - [[PWA and mobile installation]]
 - [[Tailscale and HTTPS]]
 - [[Updates]]

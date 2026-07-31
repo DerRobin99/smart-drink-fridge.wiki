@@ -40,6 +40,12 @@ The optional buzzer uses GPIO 17 by default:
 
 The GPIO pin can be adjusted in `scanner.py`.
 
+## NFC / RFID
+
+The optional `nfc` Compose profile supports PC/SC USB readers such as the ACS
+ACR122U. NFC identifies the user; the camera still scans the drink barcode.
+Setup and privacy details are documented under [[User accounts and NFC]].
+
 ## Open Food Facts
 
 The barcode form can query Open Food Facts for known product metadata. When lookup fails or the service is unavailable, enter the product details manually.

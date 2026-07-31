@@ -49,6 +49,19 @@ Check that the device exists on the host:
 ls -l /dev/video0
 ```
 
+## Optional NFC reader
+
+The NFC service supports PC/SC readers such as the ACS ACR122U. Start it
+together with the camera scanner:
+
+```bash
+docker compose --profile scanner --profile nfc up -d
+```
+
+The `nfc` profile deliberately grants its container access to the host USB bus.
+Enable it only when NFC-based user selection is wanted. See
+[[User accounts and NFC]] before assigning cards.
+
 ## Useful commands
 
 ```bash
