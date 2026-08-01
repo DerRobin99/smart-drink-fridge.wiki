@@ -14,6 +14,10 @@ Configuration is read from `.env`.
 | `TAILSCALE_AUTHKEY` | Tailscale authentication key | Empty when unused |
 | `TAILSCALE_HOSTNAME` | Name used in the tailnet | `smart-drink-fridge` |
 | `TAILSCALE_HTTPS` | Enables Tailscale Serve HTTPS | `true` |
+| `NEXTION_PORT` | Serial device for the optional Nextion display | `/dev/serial0` |
+| `NEXTION_BAUD` | Initial baud rate used for display detection | `9600` |
+| `NEXTION_LANGUAGE` | Display language: German, English, or French | `de` |
+| `NEXTION_USER_SECONDS` | PIN-selected scanner-user lifetime | `120` |
 
 ## Generate a secret
 
@@ -38,5 +42,8 @@ The web interface under **Settings** contains:
 
 User accounts and the stricter scanner policy are both disabled by default.
 See [[User accounts and NFC]].
+
+The Nextion variables are used only when the optional `display` Compose profile
+is active. See [[Nextion display]].
 
 See [[Updates]] before enabling Docker-based installation.

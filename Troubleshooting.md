@@ -20,6 +20,40 @@ docker compose logs --tail=100 scanner
 
 Confirm the Compose device mapping and ensure no other process exclusively owns the camera.
 
+## NFC reader is detected by USB but remains unavailable
+
+Confirm that the ACR122U or another PC/SC reader is visible:
+
+```bash
+lsusb
+docker compose logs --tail=100 nfc
+```
+
+Release 1.3.8 removes stale `pcscd` PID and socket files automatically before
+starting PC/SC. On an older image, a one-time recovery is:
+
+```bash
+docker exec smart-drink-fridge-nfc \
+  rm -f /run/pcscd/pcscd.comm /run/pcscd/pcscd.pid
+docker restart smart-drink-fridge-nfc
+```
+
+The log should then contain `PC/SC-NFC-Leser bereit`.
+
+## Nextion still shows the Production Plant demo
+
+Check the display profile and UART mapping:
+
+```bash
+docker compose --profile display ps
+docker compose logs --tail=100 display
+readlink -f /dev/serial0
+```
+
+On a Raspberry Pi 3, `/dev/serial0` should normally resolve to `/dev/ttyAMA0`
+after applying the PL011 configuration from [[Nextion display]]. Release 1.3.8
+automatically stops the factory demo timer; no `.tft` flash is required.
+
 ## PWA install option is missing
 
 - Use the trusted `https://...ts.net` address

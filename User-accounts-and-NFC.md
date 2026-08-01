@@ -51,6 +51,11 @@ NFC selects a user; it does not scan drink barcodes. After a known card is
 presented, that user is selected for 120 seconds or until the next successful
 camera barcode removal.
 
+With the optional [[Nextion display]], a user can alternatively tap **Sign in
+with PIN**, select an active account, and enter the same PIN used for web login.
+The PIN is verified against the existing one-way hash and is never stored or
+printed in logs. NFC and display PIN login set the same temporary scanner user.
+
 ## Scanner sign-in policy
 
 The option **Block drink scans without a selected user** is a separate setting
@@ -59,7 +64,8 @@ and is off by default:
 - Accounts off: anonymous scanning works normally.
 - Accounts on, policy off: identified scans are attributed; all other scans
   remain unassigned.
-- Accounts on, policy on: a user must first be selected by web login or NFC.
+- Accounts on, policy on: a user must first be selected by web login, NFC, or
+  the optional Nextion PIN screen.
   Otherwise the scan is rejected and stock does not change.
 
 Disabling user accounts also disables the scanner policy automatically.

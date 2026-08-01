@@ -5,6 +5,7 @@
 - [[Configuration]]
 - [[Using the application]]
 - [[User accounts and NFC]]
+- [[Nextion display]]
 - [[PWA and mobile installation]]
 - [[Tailscale and HTTPS]]
 - [[Updates]]
