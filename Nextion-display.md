@@ -4,10 +4,14 @@ Smart Drink Fridge 1.3.8 adds an optional status and sign-in interface for the
 **Nextion NX4832K035 Enhanced 3.5-inch display** (480 × 320, resistive touch).
 
 The exact unit used for development and hardware testing is available through
-[this Amazon product link](https://amzn.eu/d/02S1p52u). Amazon listings can
-change, so verify that the full model number is `NX4832K035`. Basic, Discovery,
-and Intelligent Nextion variants with similar screen sizes are different
-devices and are not covered by this setup.
+[this Amazon product link](https://amzn.eu/d/02S1p52u). For countries where the
+Amazon listing is unavailable, the same model is also listed through this
+shortened
+[international AliExpress product link](https://www.aliexpress.com/item/1005003139689730.html).
+Store listings and selectable variants can change, so verify that the full
+model number is `NX4832K035`. Basic, Discovery, and Intelligent Nextion variants
+with similar screen sizes are different devices and are not covered by this
+setup.
 
 ## Printed enclosure
 
