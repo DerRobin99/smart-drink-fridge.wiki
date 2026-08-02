@@ -9,6 +9,14 @@ change, so verify that the full model number is `NX4832K035`. Basic, Discovery,
 and Intelligent Nextion variants with similar screen sizes are different
 devices and are not covered by this setup.
 
+## Printed enclosure
+
+The installation shown in the project README uses this printable
+[Nextion 3.5-inch case with cable pass-throughs on MakerWorld](https://makerworld.com/de/models/3124557-nextion-3-5-case-with-cable-pass-throughs#profileId-3525288).
+It provides an enclosed mount while routing the four-wire serial cable out of
+the case. Verify the display dimensions and selected print profile before
+printing, particularly if your display is not the tested `NX4832K035`.
+
 ## What the display does
 
 - Shows the currently selected scanner user
