@@ -2,11 +2,18 @@
 
 ## Requirements
 
-- Raspberry Pi or another Linux host
+- Raspberry Pi 3 Model B or newer, or another compatible Linux host
 - Docker Engine with the Compose plugin
 - Network access for downloading container images
 - Optional 1080p USB camera for barcode scanning
 - Optional Tailscale account for private HTTPS access
+
+For the complete setup with camera scanning, NFC, the Nextion display, and
+Tailscale, a **Raspberry Pi 3 Model B with 1 GB RAM is the tested minimum**. A
+**Raspberry Pi 4 with at least 2 GB RAM is recommended for new installations**
+because it provides more headroom for barcode recognition, Docker updates, and
+future features. Raspberry Pi Pico boards do not run Linux or Docker, and older
+Raspberry Pi 2 models are not recommended for the full installation.
 
 ## Quick start
 
