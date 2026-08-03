@@ -36,14 +36,20 @@ The web interface under **Settings** contains:
 - Interface language
 - Home Assistant URL, token, and shopping-list synchronization
 - Visibility of products with zero stock
-- Backup actions
+- Default currency for new prices
+- Optional checkout home screen with user and drink tiles
+- Backup frequency, time, day, retained count, and maximum age
 - Software update status and manual update check
 - Optional user accounts, roles, NFC cards, and scanner sign-in policy
+- Optional Nextion content and inventory-page rotation
+- Optional, password-confirmed Raspberry Pi reboot and power-off controls
 
 User accounts and the stricter scanner policy are both disabled by default.
 See [[User accounts and NFC]].
 
-The Nextion variables are used only when the optional `display` Compose profile
-is active. See [[Nextion display]].
+The Nextion environment variables select the serial connection and language.
+Which status sections and pages are visible is configured under **Settings** and
+is picked up by the running display service without flashing it again. See
+[[Nextion display]].
 
 See [[Updates]] before enabling Docker-based installation.

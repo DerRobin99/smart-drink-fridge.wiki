@@ -24,6 +24,17 @@ Only enable `docker-compose.updates.yml` when:
 
 Use standard manual updates if that risk is not acceptable. See [[Updates]].
 
+## Raspberry Pi power controls
+
+Reboot and power-off buttons are disabled by default. They require the same
+Docker socket override as one-click updates, explicit activation under
+**Settings**, an administrator session, a fresh administrator password (or the
+cancellation password when accounts are disabled), and a confirmation prompt.
+
+These controls start a short-lived privileged helper container with the host
+PID namespace. This grants host-level control. Do not enable them on a publicly
+reachable or untrusted installation.
+
 ## HTTPS
 
 HTTPS protects credentials and application traffic in transit. Tailscale HTTPS is the recommended approach because it avoids public exposure and provides a browser-trusted certificate.

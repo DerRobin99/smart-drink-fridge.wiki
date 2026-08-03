@@ -58,7 +58,9 @@ ls -l /dev/video0
 
 ## Optional NFC reader
 
-The NFC service supports PC/SC readers such as the ACS ACR122U. Start it
+The NFC service supports PC/SC readers such as the ACS ACR122U. The exact reader
+used for development is available through this
+[Amazon product link](https://amzn.eu/d/0dwa8kFC). Start it
 together with the camera scanner:
 
 ```bash

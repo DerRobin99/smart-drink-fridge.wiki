@@ -44,6 +44,10 @@ Docker's changing internal hostname is not used as the primary identifier.
 
 > Docker socket access is effectively root access to the Docker host. Use it only on a trusted private network. Never expose this application directly to the public internet.
 
+The same override also makes the optional Raspberry Pi reboot and power-off
+controls technically possible. Those buttons remain disabled until separately
+enabled under **Settings** and always require password confirmation.
+
 To disable one-click updates, recreate the service using only:
 
 ```bash

@@ -16,6 +16,14 @@ Open **Settings**, then use the backup section to:
 - Download a backup
 - Restore a selected backup
 - Delete an obsolete backup
+- Choose the frequency, time, and day of week
+- Limit backups by retained count and maximum age in days
+
+The schedule fields are arranged in two rows: timing in the first row and
+retention limits in the second. A maximum age of `0` disables age-based cleanup.
+New files use the language-neutral prefix `smart-drink-fridge_`. Older files
+whose names begin with `getraenke_` remain compatible; `Getränke` is simply the
+German word for drinks.
 
 Restoring replaces the active application database. Download an additional copy before a restore when the current state might still be needed.
 

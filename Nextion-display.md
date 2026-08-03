@@ -28,9 +28,24 @@ printing, particularly if your display is not the tested `NX4832K035`.
 - Offers an on-screen user selector and masked numeric PIN keypad
 - Shows the product, quantity, remaining stock, and user from the latest
   successful camera barcode booking
+- Can optionally rotate to an inventory summary showing products, total units,
+  and low-stock products
 
 Drinks are not added or removed by touching the display. The camera barcode
 scanner remains the only booking input.
+
+## Configure pages in Settings
+
+Open **Settings → Nextion display** to choose whether the display shows:
+
+- The active user and PIN sign-in button
+- The latest scanner booking
+- A rotating inventory summary page
+- The number of seconds between the main and inventory pages
+
+The display service reads these choices from the application database. Changes
+therefore take effect automatically and do not require a new `.tft` file or a
+display reflash.
 
 ## Wiring
 

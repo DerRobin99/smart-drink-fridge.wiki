@@ -43,7 +43,8 @@ The GPIO pin can be adjusted in `scanner.py`.
 ## NFC / RFID
 
 The optional `nfc` Compose profile supports PC/SC USB readers such as the ACS
-ACR122U. NFC identifies the user; the camera still scans the drink barcode.
+ACR122U. The tested reader is linked on
+[Amazon](https://amzn.eu/d/0dwa8kFC). NFC identifies the user; the camera still scans the drink barcode.
 Setup and privacy details are documented under [[User accounts and NFC]].
 
 ## Open Food Facts

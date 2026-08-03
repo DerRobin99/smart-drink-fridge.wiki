@@ -19,6 +19,18 @@ Prices can be entered while stocking drinks. The unit price and currency are sto
 
 Currencies are reported separately. The application does not invent exchange rates or combine incompatible currencies into one total.
 
+The default currency for new products and prices can be selected globally in
+**Settings**. Existing products keep their recorded currency, and every form
+still allows an explicit currency where appropriate.
+
+## Checkout home screen
+
+When user accounts are enabled, administrators can optionally replace the
+management dashboard as the default start page with a touch-friendly checkout.
+Users identify themselves by PIN/password or NFC, select a drink tile and a
+quantity, and confirm the removal. Each tile shows the available product image,
+name, and stock. The original dashboard remains accessible.
+
 ## Statistics
 
 The statistics page includes:

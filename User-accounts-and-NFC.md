@@ -33,6 +33,10 @@ service instead.
 
 ## ACS ACR122U and other PC/SC readers
 
+The exact ACS ACR122U used for development and testing is available through
+[this Amazon product link](https://amzn.eu/d/0dwa8kFC). Product listings can
+change, so verify the model name before ordering.
+
 Connect the reader to the Docker host and start:
 
 ```bash
@@ -69,6 +73,19 @@ and is off by default:
   Otherwise the scan is rejected and stock does not change.
 
 Disabling user accounts also disables the scanner policy automatically.
+
+## Optional checkout home screen
+
+Administrators can enable the checkout-style start page under **Settings**.
+When enabled, the normal flow starts with selectable user tiles and PIN login
+or NFC identification. A checkout login page waiting in the browser detects a
+recent physical NFC selection and opens that user's checkout automatically;
+the raw card identifier never reaches the browser. The signed-in user then sees touch-friendly drink tiles
+with product image, name, current stock, and quantity selection. Confirming a
+tile removes the selected quantity and attributes the booking to that user.
+
+This mode is optional and appears only while user accounts are enabled. The
+normal inventory dashboard remains available through its own navigation link.
 
 ## Assign older or anonymous bookings
 

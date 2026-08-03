@@ -21,7 +21,7 @@ The application runs locally and stores its data in SQLite. Docker Compose is th
 
 ## Current release
 
-The current documented release is **v1.3.8**. See the [GitHub releases](https://github.com/DerRobin99/smart-drink-fridge/releases) for release notes and images.
+The current documented release is **v1.5.0**. See the [GitHub releases](https://github.com/DerRobin99/smart-drink-fridge/releases) for release notes and images.
 
 ## Main capabilities
 
@@ -33,7 +33,10 @@ The current documented release is **v1.3.8**. See the [GitHub releases](https://
 - Consumption forecasts with estimated run-out dates
 - Optional user accounts with personal consumption and cost tracking
 - Optional PIN/password and NFC identification
+- Optional checkout home screen with user and drink tiles
 - Optional Nextion status display with PIN login and latest-scan feedback
+- Configurable Nextion status and inventory pages
+- Configurable automatic backups and optional host power controls
 - Responsive German, English, and French interface
 - Installable Progressive Web App
 - Home Assistant shopping-list synchronization
