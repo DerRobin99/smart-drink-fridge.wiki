@@ -1,1 +1,1 @@
-Smart Drink Fridge documentation · Current release: **v1.5.0** · [Repository](https://github.com/DerRobin99/smart-drink-fridge) · [Report an issue](https://github.com/DerRobin99/smart-drink-fridge/issues/new/choose)
+Smart Drink Fridge documentation · [App Store](https://apps.apple.com/app/smart-drink-fridge/id6799288886) · [Repository](https://github.com/DerRobin99/smart-drink-fridge) · [Releases](https://github.com/DerRobin99/smart-drink-fridge/releases) · [Issues](https://github.com/DerRobin99/smart-drink-fridge/issues)
