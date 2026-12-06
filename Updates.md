@@ -17,6 +17,13 @@ docker compose up -d
 
 Review the [release notes](https://github.com/DerRobin99/smart-drink-fridge/releases) first.
 
+## Upgrade to 1.12.0
+
+- Create and verify a database backup before updating the central server. Upgrade the server first, then its edge scanner, NFC and Nextion services.
+- If you pin image tags, change the relevant Compose image or `SMART_FRIDGE_IMAGE` to `ghcr.io/derrobin99/smart-drink-fridge:v1.12.0` before pulling and recreating the services.
+- Check the version on the system dashboard or at `/api/status`. Check the scanner diagnostics and confirm PIN/NFC access and a normal scan.
+- On the first startup, totals are recalculated from existing per-location counts. If the two disagree, the old total and the location total are recorded in `inventory_migration_discrepancies`. Verify affected counts and use [[Using the application#correct-a-forgotten-scan]] if needed.
+
 ## Optional one-click Docker update
 
 One-click updates are disabled in the normal Compose configuration. Enable the security-sensitive override explicitly:
@@ -36,7 +43,7 @@ The install button appears only when:
 - `/var/run/docker.sock` is mounted
 - The container uses `ghcr.io/derrobin99/smart-drink-fridge`
 
-The updater starts Watchtower for a single run, replaces only the web container, preserves its configuration and volumes, then removes the helper.
+The updater starts Watchtower for one run and only considers services belonging to the same Compose project. Tagged installations must be updated through Compose. Docker configuration and volumes are preserved.
 
 The application identifies the managed web container by its stable Compose
 container name. This remains valid after Watchtower replaces the container;

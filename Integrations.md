@@ -50,3 +50,8 @@ Setup and privacy details are documented under [[User accounts and NFC]].
 ## Open Food Facts
 
 The barcode form can query Open Food Facts for known product metadata. When lookup fails or the service is unavailable, enter the product details manually.
+# Native Apple push notifications
+
+The server can notify registered Apple devices about low stock, failed backups and completed updates. Keep the Apple signing key out of Git and Docker images. Place it at `secrets/apns-auth-key.p8` with file mode `600`, set `APNS_KEY_ID`, `APNS_TEAM_ID`, and optionally `APNS_BUNDLE_ID` in `.env`, and include the `docker-compose.apns.yml` override when recreating the web service. Include any other Compose files already in use.
+
+The server cannot send alerts while it is offline. Use the native app or an independent monitor for outage notifications.

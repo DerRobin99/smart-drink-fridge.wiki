@@ -1,5 +1,9 @@
 # Using the application
 
+## Correct a forgotten scan
+
+Open the product, expand **Correct counted stock**, select the fridge location and enter the actual number of units. If accounts are enabled, sign in as an administrator. The correction records the location, previous count and new count in booking history. Earlier bookings remain intact, and corrections do not count as purchases or consumption.
+
 ## Products and barcodes
 
 A product contains a name, brand, packaging information, current stock, minimum stock, target stock, price, and currency. Multiple EAN/barcodes can point to the same product.
