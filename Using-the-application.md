@@ -1,5 +1,24 @@
 # Using the application
 
+## Guided stocktake
+
+1. Open **Settings → Stocktake** and choose the location you are counting.
+2. Enter the actual stock for each drink, including zero when it is empty.
+3. Review the recorded and counted quantities. The summary identifies matching
+   drinks and shows the difference for each correction.
+4. Select **Complete stocktake** to save the corrections together.
+
+Counts are drafts until confirmed. If a product, booking, manual correction or
+transfer changes the snapshot at your chosen location, discard the draft and
+recount. A rejected stocktake leaves the recorded stock intact.
+
+## Dashboard stock and quick bookings
+
+Each card shows the total stock and the stock at the default booking location.
+The quick add and remove buttons affect the named location. The remove button
+is disabled there at zero, even when reserve stock is available. Record a
+physical move from reserve using [[Multiple fridges and remote scanners]].
+
 ## Correct a forgotten scan
 
 Open the product, expand **Correct counted stock**, select the fridge location and enter the actual number of units. If accounts are enabled, sign in as an administrator. The correction records the location, previous count and new count in booking history. Earlier bookings remain intact, and corrections do not count as purchases or consumption.
@@ -15,7 +34,9 @@ Each barcode can represent:
 - An add-to-stock action
 - A remove-from-stock action
 
-The barcode form can look up product details through Open Food Facts or accept manual data.
+The barcode form can look up product details through Open Food Facts or accept
+manual data. Changing or removing a barcode preserves earlier bookings that
+still referred to that assignment.
 
 ## Prices and currencies
 

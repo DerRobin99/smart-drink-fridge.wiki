@@ -50,6 +50,25 @@ authentication because cards can sometimes be copied. Use a password for
 administrative access and protect `SECRET_KEY`: changing it prevents existing
 stored NFC hashes from matching.
 
+## Browser request protection
+
+Server 1.14.0 requires a token from the same browser session for requests that
+change data. Normal forms already include it. Reload an old tab after updating
+or signing in again if a form reports that the request has expired.
+
+A client calling `POST /api/mobile/v1/session` with a browser login must first
+load `GET /api/csrf` with the same cookies and send the returned token in
+`X-CSRF-Token`. Scanner and mobile clients using their own bearer credentials
+keep their existing authentication flow. See the
+[security policy](https://github.com/DerRobin99/smart-drink-fridge/blob/main/SECURITY.md).
+
+## Public demo
+
+The [browser demo](https://fridge-demo.r-mueller.net/) uses disposable sample
+data with access limited to demonstration actions. Keep a real server and
+production data on a private network. The repository has a separate
+[demo deployment guide](https://github.com/DerRobin99/smart-drink-fridge/tree/main/deploy/demo).
+
 ## Reporting a vulnerability
 
 Avoid publishing secrets or exploitable details in a public issue. Contact the repository owner privately when sensitive disclosure is required.

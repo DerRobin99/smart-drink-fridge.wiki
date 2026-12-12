@@ -17,12 +17,27 @@ docker compose up -d
 
 Review the [release notes](https://github.com/DerRobin99/smart-drink-fridge/releases) first.
 
-## Upgrade to 1.12.0
+## Upgrade to 1.14.0
 
-- Create and verify a database backup before updating the central server. Upgrade the server first, then its edge scanner, NFC and Nextion services.
-- If you pin image tags, change the relevant Compose image or `SMART_FRIDGE_IMAGE` to `ghcr.io/derrobin99/smart-drink-fridge:v1.12.0` before pulling and recreating the services.
-- Check the version on the system dashboard or at `/api/status`. Check the scanner diagnostics and confirm PIN/NFC access and a normal scan.
-- On the first startup, totals are recalculated from existing per-location counts. If the two disagree, the old total and the location total are recorded in `inventory_migration_discrepancies`. Verify affected counts and use [[Using the application#correct-a-forgotten-scan]] if needed.
+- Create and verify a database backup. Complete or discard any open stocktake
+  drafts before updating the central server. Older drafts may need to be
+  restarted because the conflict check now includes transfers.
+- Check [GitHub Releases](https://github.com/DerRobin99/smart-drink-fridge/releases)
+  for 1.14.0 before pulling. If you pin image tags, set the relevant server
+  Compose images and, for edge devices, `SMART_FRIDGE_IMAGE` to
+  `ghcr.io/derrobin99/smart-drink-fridge:v1.14.0` once the tag is available.
+- Upgrade the central server first, then its edge scanner, NFC and Nextion
+  services. The server creates the booking-time index at startup.
+- Check the server version under **Settings → System** or at `/api/status`.
+  Reload browser tabs before submitting forms. Verify a normal booking and
+  check scanner diagnostics if you use hardware.
+- If you have an integration that exchanges a browser session for a mobile
+  API token, see [[Security]] for the required request token.
+
+When upgrading from a version older than 1.12.0, startup also reconciles older
+product totals with per-location counts. Differences are recorded in
+`inventory_migration_discrepancies`. Check the affected quantities and use a
+count correction if needed. See [[Using the application]].
 
 ## Optional one-click Docker update
 
